@@ -1,125 +1,265 @@
-[8:10 a. m., 22/1/2026] Luciano: <!DOCTYPE html>
+[7:27 a. m., 23/1/2026] Luciano: <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora de Barita</title>
+<title>Halliburton Baroid - Mud Plant</title>
+
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header {
+    text-align: center;
+    padding: 20px 10px;
+    background-color: white;
+    border-bottom: 4px solid #d10000;
+  }
+
+  .halliburton {
+    color: #d10000;
+    font-size: 34px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    color: #222;
+    font-size: 18px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  h3 {
+    margin-top: 0;
+    color: #d10000;
+  }
+
+  label {
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffcc00;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #e6b800;
+  }
+
+  .result {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1 class="halliburton">HALLIBURTON BAROID</h1>
+  <h2 class="subtitle">Mud Plant – Calculador de Barita</h2>
+</div>
+
+<div class="container">
+
+  <!-- CALCULADORA BARITA -->
+  <div class="box">
+    <h3>🧪 Cálculo de Barita</h3>
+
+    <label>Densidad inicial (ppg)</label>
+    <input type="number" id="densIni">
+
+    <label>Densidad final (ppg)</label>
+    <input type="number" id="densFin">
+
+    <label>Volumen inicial (bbl)</label>
+    <input type="number" id="volIni">
+
+    <button onclick="calcularBarita()">Calcular Barita</button>
+
+    <div class="result" id="resBarita"></div>
+  </div>
+
+  <!-- CONVERSIÓN m3 A bbl -->
+  <div class="box">
+    <h3>📐 Conversión m³ → bbl</h3>
+
+    <label>Volumen (m³)</label>
+    <input type="number" id="m3">
+
+    <button onclick="convertir()">Convertir</button>
+
+    <div class="result" id="resConv"></div>
+  </div>
+
+</div>
+
+<script>
+  function calcularBarita() {
+    let Di = parseFloat(document.getElementById("densIni").value);
+    let Df = parseFloat(document.getElementById("densFin").value);
+    let V = parseFloat(document.getElementById("volIni").value);
+
+    if (Df <= Di) {
+      document.getElementById("resBarita").innerText =
+        "La densidad final debe ser mayor a la inicial";
+      return;
+    }
+
+    let barita = (1470 * (Df - Di) * V) / (35 - Df);
+
+    document.getElementById("resBarita").innerText =
+      "Barita necesaria ≈ " + barita.toFixed(2) + " lb";
+  }
+
+  function convertir() {
+    let m3 = parseFloat(document.getElementById("m3").value);
+    let bbl = m3 * 6.2898;
+
+    document.getElementById("resConv").innerText =
+      m3 + " m³ = " + bbl.toFixed(2) + " bbl";
+  }
+</script>
+
+</body>
+</html>
+[7:45 a. m., 23/1/2026] Luciano: <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halliburton Baroid - Mud Plant</title>
+
 <style>
 body {
-  font-family: Arial, sans-serif;
-  padding: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
 }
-input, button {
+
+.header {
+  background: white;
+  text-align: center;
+  padding: 20px 10px;
+  border-bottom: 4px solid #d10000;
+}
+
+.halliburton {
+  color: #d10000;
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #222;
+  font-size: 18px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.container {
+  padding: 20px;
+}
+
+.box {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+h3 {
+  color: #d10000;
+  margin-top: 0;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 12px;
   font-size: 16px;
-  padding: 6px;
-  margin: 4px 0;
 }
+
 button {
   width: 100%;
+  padding: 12px;
+  background-color: #ffcc00;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e6b800;
+}
+
+.result {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 16px;
 }
 </style>
 </head>
 
 <body>
 
-<h2>Calculadora de Barita</h2>
+<div class="header">
+  <h1 class="halliburton">HALLIBURTON BAROID</h1>
+  <div class="subtitle">Mud Plant – Calculador de Barita</div>
+</div>
 
-<label>Bbl iniciales</label><br>
-<input type="number" id="bbl" value="214"><br>
+<div class="container">
 
-<label>Densidad inicial (ppg)</label><br>
-<input type="number" id="wi" value="15.4"><br>
+  <div class="box">
+    <h3>🧪 Cálculo de Barita</h3>
 
-<label>Densidad final (ppg)</label><br>
-<input type="number" id="wf" value="20"><br><br>
+    <label>Densidad inicial (ppg)</label>
+    <input type="number" id="densIni">
 
-<button onclick="calcular()">Calcular</button>
+    <label>Densidad final (ppg)</label>
+    <input type="number" id="densFin">
 
-<p id="resultado"></p>
+    <label>Volumen inicial (bbl)</label>
+    <input type="number" id="volIni">
 
-<script>
-function calcular() {
-
-  var bbl = parseFloat(document.getElementById("bbl").value);
-  var wi  = parseFloat(document.getElementById("wi").value);
-  var wf  = parseFloat(document.getElementById("wf").value);
-
-  if (isNaN(bbl) || isNaN(wi) || isNaN(wf)) {
-    document.getElementById("resultado").innerHTML = "Faltan datos";
-    return;
-  }
-
-  if (wf <= wi || wf >= 35) {
-    document.getElementById("resultado").innerHTML = "Revisar densidades";
-    return;
-  }
-
-  var lbPorBbl  = (1470 * (wf - wi)) / (35 - wf);
-  var lbTotales = lbPorBbl * bbl;
-  var toneladas = lbTotales / 2204.6;
-  var incBbl    = lbTotales / 1470;
-  var volFinal  = bbl + incBbl;
-
-  document.getElementById("resultado").innerHTML =
-    "<strong>Barita:</strong> " + toneladas.toFixed(2) + " tn<br>" +
-    "<strong>Incremento:</strong> " + incBbl.toFixed(1) + " bbl<br>" +
-    "<strong>Volumen final:</strong> " + volFinal.toFixed(1) + " bbl";
-}
-</script>
-
-</body>
-</html>
-[8:18 a. m., 22/1/2026] Luciano: <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora de Barita</title>
-</head>
-<body>
-
-<h2>Calculadora de Barita</h2>
-
-<label>Bbl iniciales</label><br>
-<input type="number" id="bbl" value="214"><br><br>
-
-<label>Densidad inicial (ppg)</label><br>
-<input type="number" id="wi" value="15.4"><br><br>
-
-<label>Densidad final (ppg)</label><br>
-<input type="number" id="wf" value="20"><br><br>
-
-<button onclick="calcular()">Calcular</button>
-
-<p id="resultado"></p>
-
-<script>
-function calcular() {
-  var bbl = parseFloat(document.getElementById("bbl").value);
-  var wi  = parseFloat(document.getElementById("wi").value);
-  var wf  = parseFloat(document.getElementById("wf").value);
-
-  if (isNaN(bbl) || isNaN(wi) || isNaN(wf)) {
-    document.getElementById("resultado").innerHTML = "Faltan datos";
-    return;
-  }
-  if (wf <= wi || wf >= 35) {
-    document.getElementById("resultado").innerHTML = "Revisar densidades";
-    return;
-  }
-
-  var lbPorBbl  = (1470 * (wf - wi)) / (35 - wf);
-  var lbTotales = lbPorBbl * bbl;
-  var toneladas = lbTotales / 2204.6;
-  var incBbl    = lbTotales / 1470;
-  var volFinal  = bbl + incBbl;
-
-  document.getElementById("resultado").innerHTML =
-    "Barita: " + toneladas.toFixed(2) + " tn<br>" +
-    "Incremento: " + incBbl.toFixed(1) + " bbl<br>" +
-    "Volumen final: " + volFinal.toFixed(1) + " bbl";
-}
-</script>
-
-</body>
-</html>
+    <button onclick="calcularBarita()">Calcular Barita</button>
